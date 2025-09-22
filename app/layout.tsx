@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Roboto_Mono } from "next/font/google";
+
 import "./globals.css";
-import {ClerkProvider} from '@clerk/nextjs';
+import { ClerkProvider } from "@clerk/nextjs";
 import Provider from "./providers";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const robotoMono = Roboto_Mono({
+  variable: "--font-roboto-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: 'Jobify Dev',
-  description: 'Job application tracking system for job hunters',
+  title: "Jobify Dev",
+  description: "Job application tracking system for job hunters",
 };
 
 export default function RootLayout({
@@ -27,10 +28,8 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
-        <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-          <Provider>
-            {children}
-          </Provider>
+        <body className={`${inter.variable} ${robotoMono.variable} antialiased`}>
+          <Provider>{children}</Provider>
         </body>
       </html>
     </ClerkProvider>
